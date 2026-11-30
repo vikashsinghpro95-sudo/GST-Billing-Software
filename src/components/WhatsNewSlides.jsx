@@ -16,8 +16,8 @@ import { parseChangelog, whatsNewSlides, shouldShowWhatsNew } from '../utils/cha
 import { getPrintSettings } from '../utils/printSettings';
 import { APP_VERSION } from '../utils/problemLog';
 
-export const SEEN_KEY = 'freegstbill_lastSeenVersion';
-const REPO = 'https://github.com/IamRamgarhia/Free-GST-Billing-Software';
+export const SEEN_KEY = 'gstbiller_lastSeenVersion';
+const REPO = 'https://github.com/IamRamgarhia/GSTBILLER-APP';
 const notesUrl = (version) => `${REPO}/releases/tag/v${encodeURIComponent(version)}`;
 
 const LOOK = {

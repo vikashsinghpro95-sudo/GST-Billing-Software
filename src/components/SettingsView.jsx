@@ -494,11 +494,11 @@ export default function SettingsView({ onSaved, onOpenTrash }) {
       // doesn't delay the "Profile saved" toast.
       if (profile.logo || profile.signature) {
         try {
-          const raw = localStorage.getItem('freegstbill_invoiceOptions');
+          const raw = localStorage.getItem('gstbiller_invoiceOptions');
           const opts = raw ? JSON.parse(raw) : {};
           if (profile.logo) opts.showLogo = true;
           if (profile.signature) opts.showSignature = true;
-          localStorage.setItem('freegstbill_invoiceOptions', JSON.stringify(opts));
+          localStorage.setItem('gstbiller_invoiceOptions', JSON.stringify(opts));
           // Also sync to server so InvoiceGenerator's mount-load doesn't
           // overwrite our fix with a stale server-side value.
           try {
@@ -578,7 +578,7 @@ export default function SettingsView({ onSaved, onOpenTrash }) {
   const runExport = async () => {
     try {
       const json = await exportAllData(exportSel);
-      const fileName = `freegstbill-backup-${new Date().toISOString().split('T')[0]}.json`;
+      const fileName = `gstbiller-backup-${new Date().toISOString().split('T')[0]}.json`;
 
       // Local download (always)
       const blob = new Blob([json], { type: 'application/json' });
@@ -620,7 +620,7 @@ export default function SettingsView({ onSaved, onOpenTrash }) {
     try {
       const text = await file.text();
       const inspection = inspectBackup(text);
-      if (!inspection.valid) { toast("This file doesn't look like a Free GST Billing backup.", 'error'); return; }
+      if (!inspection.valid) { toast("This file doesn't look like a GSTBILLER-APP backup.", 'error'); return; }
       setImportInspection(inspection);
       setImportJsonText(text);
       // Auto-tick only the parts that actually have data in the file
@@ -1291,7 +1291,7 @@ export default function SettingsView({ onSaved, onOpenTrash }) {
                 <div id="lut" className="form-group full-width" style={{ background: 'var(--bg-secondary)', padding: '0.85rem 1rem', borderRadius: 8, border: '1px solid var(--border)' }}>
                   <label className="form-label" style={{ marginBottom: 6 }}>LUT for exports and SEZ supplies <HelpButton title="LUT for exports" doc="settings#lut" size={16} style={{ marginLeft: 6 }} /></label>
                   <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', margin: '0 0 0.6rem' }}>
-                    With a Letter of Undertaking (filed free on the GST portal, Form GST RFD-11, once per financial year) you bill exports and SEZ supplies without IGST. Invoices dated in the year below tick “under LUT” by themselves and print its ARN.
+                    With a Letter of Undertaking (filed on the GST portal, Form GST RFD-11, once per financial year) you bill exports and SEZ supplies without IGST. Invoices dated in the year below tick “under LUT” by themselves and print its ARN.
                   </p>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '0.6rem' }}>
                     <div>
@@ -1739,7 +1739,7 @@ export default function SettingsView({ onSaved, onOpenTrash }) {
               <a href="https://www.google.com/drive/download/" target="_blank" rel="noopener noreferrer"
                 style={{ color: 'var(--primary)', fontWeight: 600 }}>
                 Download Google Drive for Desktop
-              </a> (free from Google) and install it
+              </a> (from Google) and install it
             </li>
             <li>Sign in with your Google account — a <strong>Google Drive (G:)</strong> folder appears on your PC</li>
             <li>Move your app's <strong>Saved Invoices</strong> folder into Google Drive, or set Windows to sync it</li>

@@ -1,0 +1,58 @@
+name: Windows EXE
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install Inno Setup 6
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe") -and -not (Test-Path "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Download WebView2 SDK & Bootstrapper
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path ".installer-cache/webview2-sdk/pkg" | Out-Null
+          New-Item -ItemType Directory -Force -Path ".installer-cache/webview2-bootstrapper" | Out-Null
+
+          $nupkg = ".installer-cache/webview2-sdk/Microsoft.Web.WebView2.1.0.4258.31.nupkg"
+          Invoke-WebRequest -Uri "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.4258.31" -OutFile $nupkg
+          Expand-Archive -Path $nupkg -DestinationPath ".installer-cache/webview2-sdk/pkg" -Force
+          Remove-Item $nupkg -Force
+
+          $bootstrapper = ".installer-cache/webview2-bootstrapper/MicrosoftEdgeWebview2Setup.exe"
+          Invoke-WebRequest -Uri "https://go.microsoft.com/fwlink/p/?LinkId=2124703" -OutFile $bootstrapper
+
+      - name: Build Windows Setup EXE
+        run: npm run release:exe
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GSTBILLER-APP-Windows-Setup
+          path: release-build/GSTBILLER-APP-Windows-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
+

@@ -5,18 +5,18 @@
 # a demo DiceCodes client, open-again while running, Control Panel -> Stop,
 # open again (the books are kept), and the signature is still intact.
 #
-#   scripts/test-mac-app.sh release-build/mac/Free-GST-Billing-Mac.dmg
+#   scripts/test-mac-app.sh release-build/mac/GSTBILLER-APP-Mac.dmg
 set -euo pipefail
 
-DMG="$(cd "$(dirname "${1:?usage: test-mac-app.sh <path to Free-GST-Billing-Mac.dmg>}")" && pwd)/$(basename "$1")"
+DMG="$(cd "$(dirname "${1:?usage: test-mac-app.sh <path to GSTBILLER-APP-Mac.dmg>}")" && pwd)/$(basename "$1")"
 T="$(mktemp -d)"
 MNT="$T/mnt"
-APP="$T/Free GST Billing.app"
+APP="$T/GSTBILLER-APP.app"
 NODE_BIN="$APP/Contents/MacOS/node"
 export HOME="$T/home"
 export FGSB_NO_BROWSER=1
-BOOKS="$HOME/Library/Application Support/Free GST Billing"
-LOG="$HOME/Library/Logs/Free GST Billing/server.log"
+BOOKS="$HOME/Library/Application Support/GSTBILLER-APP"
+LOG="$HOME/Library/Logs/GSTBILLER-APP/server.log"
 mkdir -p "$HOME"
 
 cleanup() {
@@ -30,18 +30,18 @@ step() { echo "== $1"; }
 step "The DMG holds the app and a link to Applications"
 hdiutil attach -nobrowse -readonly -mountpoint "$MNT" "$DMG" > /dev/null
 [ -L "$MNT/Applications" ] || fail "no Applications link in the DMG"
-ditto "$MNT/Free GST Billing.app" "$APP"
+ditto "$MNT/GSTBILLER-APP.app" "$APP"
 hdiutil detach "$MNT" -quiet
 
 step "Signed (ad-hoc), universal"
 codesign --verify --deep --strict --verbose=2 "$APP"
 lipo "$NODE_BIN" -verify_arch arm64 x86_64
-lipo "$APP/Contents/MacOS/FreeGSTBilling" -verify_arch arm64 x86_64
+lipo "$APP/Contents/MacOS/GSTBillerApp" -verify_arch arm64 x86_64
 "$NODE_BIN" --version
 VERSION="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist")"
-[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Contents/Info.plist")" = com.dicecodes.freegstbilling ] || fail "bundle id"
+[ "$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$APP/Contents/Info.plist")" = com.dicecodes.gstbillerapp ] || fail "bundle id"
 
-open_app() { "$APP/Contents/MacOS/FreeGSTBilling" || fail "the app did not start"; }
+open_app() { "$APP/Contents/MacOS/GSTBillerApp" || fail "the app did not start"; }
 servers() { pgrep -f "$NODE_BIN" | wc -l | tr -d ' '; }
 api() { local p="$1"; shift; curl -fsS --max-time 10 "http://127.0.0.1:$PORT$p" "$@"; }
 post() { api "$1" -X POST -H 'Content-Type: application/json' -d "$2"; }
@@ -61,7 +61,7 @@ api /api/clients | grep -qF '"name":"DiceCodes"' || fail "GET /api/clients has n
 api /api/control-panel/status | grep -qF '"installKind":"macapp"' || fail "installKind is not macapp"
 
 step "Update never runs the ZIP updater: it names the new DMG"
-post /api/control-panel/launch-script '{"action":"update"}' | grep -qF 'releases/latest/download/Free-GST-Billing-Mac.dmg' || fail "update did not point at the DMG"
+post /api/control-panel/launch-script '{"action":"update"}' | grep -qF 'releases/latest/download/GSTBILLER-APP-Mac.dmg' || fail "update did not point at the DMG"
 
 step "Opening it again while it runs starts no second server"
 open_app

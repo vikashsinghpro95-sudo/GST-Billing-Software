@@ -22,7 +22,7 @@ const inr = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
 
 const SUPPORT_UPI_ID = 'princeramgarhiaa-1@okaxis';
 const UPI_NAME = 'DiceCodes';
-const REPO = 'https://github.com/IamRamgarhia/Free-GST-Billing-Software';
+const REPO = 'https://github.com/IamRamgarhia/GSTBILLER-APP';
 const EMAIL = 'contact@dicecodes.com';
 const SITE = 'https://dicecodes.com';
 // v1.10.83 - ₹200 is the smallest suggested amount; "Any amount" (0) comes last.
@@ -30,7 +30,7 @@ const AMOUNTS = [200, 500, 1000, 0];
 
 const SERVICES = [
   { icon: Code, title: 'Custom software & web apps', text: 'Websites, web apps and business tools built for how you work.' },
-  { icon: Wrench, title: 'Customising this app', text: 'Your own invoice layout, reports or features in Free GST Billing.' },
+  { icon: Wrench, title: 'Customising this app', text: 'Your own invoice layout, reports or features in GSTBILLER-APP.' },
   { icon: Database, title: 'Setup & data migration', text: 'Installation, moving your data from Tally or Excel, and training.' },
   { icon: LifeBuoy, title: 'Support plans for businesses', text: 'Priority help and updates on a yearly plan.' },
   { icon: Bot, title: 'AI integration', text: 'Add AI to your product: assistants, document reading, smart search.' },
@@ -71,8 +71,8 @@ export default function SupportView() {
     } catch { toast(`UPI ID: ${SUPPORT_UPI_ID}`, 'info', 6000); }
   };
 
-  const shareText = `I make my GST invoices with Free GST Billing Software. It's free, works offline and keeps data on your own computer: ${REPO}`;
-  const freeWays = [
+  const shareText = `I make my GST invoices with GSTBILLER-APP. It works offline and keeps data on your own computer: ${REPO}`;
+  const communityWays = [
     { icon: Star, title: 'Star it on GitHub', text: 'Helps other businesses find it.', href: REPO },
     { icon: Share2, title: 'Tell another business', text: 'Send it to a friend on WhatsApp.', href: `https://wa.me/?text=${encodeURIComponent(shareText)}` },
     { icon: Bug, title: 'Report a bug or ask for a feature', text: 'Many features started as a request.', href: `${REPO}/issues/new/choose` },
@@ -86,15 +86,15 @@ export default function SupportView() {
       <PageHeader
         title="Support & About"
         help={{ title: 'Support & About', doc: 'support' }}
-        subtitle="Who makes Free GST Billing, and how you can help it grow"
+        subtitle="About GSTBILLER-APP, and how you can help it grow"
       />
 
       <div className="glass-panel" style={{ ...card, marginBottom: '1.25rem', display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
         <Heart size={28} style={{ color: '#e11d48', flexShrink: 0, marginTop: 2 }} />
         <div>
-          <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.05rem' }}>Free, and it stays free <HelpButton title="Free, and it stays free" doc="support#about" size={16} /></h3>
+          <h3 style={{ margin: '0 0 0.4rem', fontSize: '1.05rem' }}>Built for Indian businesses <HelpButton title="About GSTBILLER-APP" doc="support#about" size={16} /></h3>
           <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.6, maxWidth: '70ch' }}>
-            Free GST Billing is built and maintained by <b>DiceCodes</b> in India. No ads, no account, no locked features,
+            GSTBILLER-APP is built and maintained in India. No ads, no account, no locked features,
             and your invoices never leave this computer. If it saves you time every month, you can help keep the
             fixes and new features coming.
           </p>
@@ -139,9 +139,9 @@ export default function SupportView() {
         </div>
 
         <div className="glass-panel" style={card}>
-          <h3 style={{ margin: '0 0 0.25rem', fontSize: '1rem' }}>Help without paying <HelpButton title="Help without paying" doc="support#free-ways" size={16} /></h3>
+          <h3 style={{ margin: '0 0 0.25rem', fontSize: '1rem' }}>Other ways to help <HelpButton title="Other ways to help" doc="support#community-ways" size={16} /></h3>
           <p style={{ margin: '0 0 0.5rem', fontSize: '0.82rem', color: 'var(--text-muted)' }}>These matter just as much.</p>
-          {freeWays.map((w) => (
+          {communityWays.map((w) => (
             <a key={w.title} href={w.href} target="_blank" rel="noopener noreferrer" style={linkRow}>
               <w.icon size={20} style={{ color: 'var(--primary)', flexShrink: 0, marginTop: 2 }} />
               <span>
@@ -161,7 +161,7 @@ export default function SupportView() {
               <h3 style={{ margin: '0 0 0.2rem', fontSize: '1rem' }}>
                 {tracker.totalReceived > 0
                   ? <>{inr(tracker.totalReceived)} received so far{tracker.supporters ? ` from ${tracker.supporters} supporter${tracker.supporters === 1 ? '' : 's'}` : ''}</>
-                  : 'Be the first to support Free GST Billing'}
+                  : 'Be the first to support GSTBILLER-APP'}
                 {' '}<HelpButton title="Supporters" doc="support#supporters-card" size={16} />
               </h3>
               <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -214,7 +214,7 @@ export default function SupportView() {
           ))}
         </div>
         <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-          <a className="btn btn-primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry (from Free GST Billing)')}`}
+          <a className="btn btn-primary" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry (from GSTBILLER-APP)')}`}
             title="Write an email about a project">
             <Mail size={16} /> Email {EMAIL}
           </a>

@@ -8,7 +8,7 @@ const POINTS = [
   'Your business data stays on this computer',
   'No account, no login, no ads',
   'Works without internet',
-  'Free and open source: anyone can check the code',
+  'Open source: anyone can check the code',
 ];
 
 export default function SafePrivateNote({ style }) {
@@ -38,7 +38,7 @@ const SAFETY = [
   { icon: HardDrive, title: 'Your data stays on this computer', text: 'Invoices, clients and settings are files in the app folder. We run no cloud server that holds your books. Google Drive is used only if you connect your own.', doc: 'security#your-data-stays' },
   { icon: UserX, title: 'No account, no login', text: 'The app never asks for an email address or a password to use it.', doc: 'security#your-data-stays' },
   { icon: WifiOff, title: 'Works without internet', text: 'Invoices, PDFs, reports and GST returns all work offline. Turn on Offline mode (Settings → Privacy & Security → Privacy & internet) and the app never goes online by itself.', doc: 'security#offline-mode' },
-  { icon: EyeOff, title: 'No tracking, no ads', text: 'No analytics and nothing sent to us. We never see your invoices, amounts, GSTIN or bank details. Free because we earn from paid work for businesses, not from data.', doc: 'security#why-free' },
+  { icon: EyeOff, title: 'No tracking, no ads', text: 'No analytics and nothing sent to us. We never see your invoices, amounts, GSTIN or bank details. Your business data stays yours.', doc: 'security#privacy' },
   { icon: Network, title: 'Other computers cannot open it', text: 'The app answers only this computer, not your Wi-Fi or office network, and refuses requests from other websites. Phones you pair yourself can use it on your own Wi-Fi, only if you turn that on.', doc: 'security#network' },
   { icon: Code, title: 'Open source', text: 'Anyone can read the code on GitHub, and a developer can build the app from it themselves.', doc: 'security#open-source' },
   { icon: Download, title: 'A safe install', text: 'No administrator rights, no system changes. It downloads only from this project’s GitHub page, and your data is backed up first.', doc: 'security#install-safety' },

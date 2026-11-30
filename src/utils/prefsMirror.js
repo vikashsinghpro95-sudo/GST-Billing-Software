@@ -1,7 +1,7 @@
 // v1.10.77 (#84) - settings that lived ONLY in this browser's storage are now
 // also kept in the app's data folder, and put back if the browser loses them.
 //
-// Reported: "Welcome to Free GST Billing pops up repeatedly" and "Region
+// Reported: "Welcome to GSTBILLER-APP pops up repeatedly" and "Region
 // Preference saved as India is back to Both/Auto after a restart". Print &
 // PDF settings (including "setup finished"), Region, Features, custom units,
 // GST "filed" marks and the income-tax inputs were stored only in the
@@ -26,7 +26,7 @@
 // v1.10.86 - and gst_menuHidden: the items taken out of the menu (Customise menu).
 // v1.10.86 - and gst_menuDots (the red dots switch) and gst_newScreensSeen ("New" dots seen).
 // v1.10.86 - and fgsb_invoiceCards: New Invoice's card order and the cards closed.
-const MIRRORED = /^(freegstbill_appColour|freegstbill_textSize|freegstbill_compactLists|freegstbill_highContrast|freegstbill_biggerTargets|freegstbill_reduceMotion|freegstbill_showFocus|freegstbill_lastSeenVersion|gst_printSettings|gst_regionMode|gst_enabledModules|gst_priceLevels|gst_businessType|gst_offlineMode|gst_menuOrder|gst_menuClosed|gst_menuHidden|gst_menuDots|gst_newScreensSeen|gst_customUnits|gst_dashboardColumns|gst_dashboardBlocks|gst_dashboardFilters|gst_savedFilters|gst_startView|gst_listSort_.*|gst_filing_status(_.*)?|gst_itr[A-Za-z]*|freegstbill_onboarded|freegstbill_theme|freegstbill_startedDismissed|freegstbill_supportNudge|freegstbill_welcomeCard|freegstbill_starBanner|freegstbill_sidebarAutoHide|fgsb_customFieldLabels|fgsb_sizeStep|fgsb_previewCollapsed|fgsb_invoiceCards|fgsb_dismissedNotifs|gst_lastUsedAccountId_.*|gst_settingsTab|freegstbill_dismissedUpdate|freegstbill_notifiedUpdate|freegstbill_notifyAsked)$/;
+const MIRRORED = /^(gstbiller_appColour|gstbiller_textSize|gstbiller_compactLists|gstbiller_highContrast|gstbiller_biggerTargets|gstbiller_reduceMotion|gstbiller_showFocus|gstbiller_lastSeenVersion|gst_printSettings|gst_regionMode|gst_enabledModules|gst_priceLevels|gst_businessType|gst_offlineMode|gst_menuOrder|gst_menuClosed|gst_menuHidden|gst_menuDots|gst_newScreensSeen|gst_customUnits|gst_dashboardColumns|gst_dashboardBlocks|gst_dashboardFilters|gst_savedFilters|gst_startView|gst_listSort_.*|gst_filing_status(_.*)?|gst_itr[A-Za-z]*|gstbiller_onboarded|gstbiller_theme|gstbiller_startedDismissed|gstbiller_supportNudge|gstbiller_welcomeCard|gstbiller_starBanner|gstbiller_sidebarAutoHide|fgsb_customFieldLabels|fgsb_sizeStep|fgsb_previewCollapsed|fgsb_invoiceCards|fgsb_dismissedNotifs|gst_lastUsedAccountId_.*|gst_settingsTab|gstbiller_dismissedUpdate|gstbiller_notifiedUpdate|gstbiller_notifyAsked)$/;
 const ENDPOINT = '/api/local-prefs';
 
 export const isMirrored = (key) => MIRRORED.test(String(key));

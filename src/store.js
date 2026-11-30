@@ -192,8 +192,8 @@ export const saveInvoiceDisplayOptions = async (options) => {
 export const patchInvoiceDefaults = async (patch) => {
   if (!patch || !Object.keys(patch).length) return true;
   try {
-    const local = JSON.parse(localStorage.getItem('freegstbill_invoiceOptions') || '{}');
-    localStorage.setItem('freegstbill_invoiceOptions', JSON.stringify({ ...local, ...patch }));
+    const local = JSON.parse(localStorage.getItem('gstbiller_invoiceOptions') || '{}');
+    localStorage.setItem('gstbiller_invoiceOptions', JSON.stringify({ ...local, ...patch }));
   } catch { /* private window: the server copy below still applies */ }
   try {
     const server = (await getInvoiceDisplayOptions()) || {};
@@ -762,11 +762,11 @@ const EXPORTABLE_LOCALSTORAGE_KEYS = [
   'gst_itrPresumptive',              // v1.8.0 — presumptive taxation state
   'gst_itrAdvanceTax',               // v1.8.0 — advance tax state
   'gst_stockAlertSettings',          // v1.6.3 — low-stock threshold + on/off
-  'freegstbill_invoiceOptions',      // per-invoice display preference defaults
-  'freegstbill_theme',               // light/dark (was written as 'theme' in the old whitelist — typo)
-  'freegstbill_onboarded',           // skip welcome wizard on next launch
-  'freegstbill_dismissedUpdate',     // version the user dismissed the update banner for
-  'freegstbill_pwa_dismissed_at',    // 14-day PWA-install-banner cooldown timestamp
+  'gstbiller_invoiceOptions',      // per-invoice display preference defaults
+  'gstbiller_theme',               // light/dark (was written as 'theme' in the old whitelist — typo)
+  'gstbiller_onboarded',           // skip welcome wizard on next launch
+  'gstbiller_dismissedUpdate',     // version the user dismissed the update banner for
+  'gstbiller_pwa_dismissed_at',    // 14-day PWA-install-banner cooldown timestamp
 ];
 
 // Keys matched by prefix. Currently used for per-profile last-used payment
@@ -825,7 +825,7 @@ const getAppVersion = async () => {
 // `selection` shape: { profile, profiles, bills, clients, products, expenses,
 //   purchases, recurring, receipts, termsTemplates, meta, localStorage } — each bool.
 // v1.10.69 - starting an update. The "Update Now" buttons used to be links to
-// freegstbill-update://run, a URL protocol that the OLD Install FreeGSTBill.bat
+// gstbillerapp-update://run, a URL protocol that the OLD Install GSTBILLER-APP.bat
 // registered in the registry. The HTA launcher replaced that installer in
 // v1.10.44 and registers no protocol, so on every install made since then the
 // button did nothing at all - no error, no window, nothing. The Control Panel
@@ -888,7 +888,7 @@ const updateSteps = async () => {
           }
         } catch { wentAway = true; /* stopped for the update: still installing */ }
       }
-      return { ok: false, error: `The new version did not start within 6 minutes. Open Free GST Billing again from its icon. What happened is written in ${data.log}.` };
+      return { ok: false, error: `The new version did not start within 6 minutes. Open GSTBILLER-APP again from its icon. What happened is written in ${data.log}.` };
     }
     // v1.10.86 - a ZIP copy: the new files are in, but this server is still
     // the old program. Restart it (Control Panel's Restart) and reload once a
@@ -904,7 +904,7 @@ const updateSteps = async () => {
         } catch { /* still starting */ }
       }
     }
-    return { ok: false, error: 'The new version is in place, but the app could not restart by itself. Close Free GST Billing and open it again from its icon.' };
+    return { ok: false, error: 'The new version is in place, but the app could not restart by itself. Close GSTBILLER-APP and open it again from its icon.' };
   } catch (e) {
     return { ok: false, error: e.message };
   } finally {
@@ -916,7 +916,7 @@ export const exportAllData = async (selection) => {
   const [all, version] = await Promise.all([apiFetch(`${API}/export`), getAppVersion()]);
   const sel = selection || { profile: true, profiles: true, bills: true, clients: true, products: true, expenses: true, purchases: true, recurring: true, receipts: true, termsTemplates: true, meta: true, localStorage: true };
 
-  const data = { exportedAt: new Date().toISOString(), version, __freegstbill_backup: true };
+  const data = { exportedAt: new Date().toISOString(), version, __gstbiller_backup: true };
   if (sel.profile)        data.profile = all.profile;
   if (sel.profiles)       data.profiles = all.profiles;
   if (sel.bills)          data.bills = all.bills;
@@ -948,7 +948,7 @@ export const inspectBackup = (jsonString) => {
   try { data = JSON.parse(jsonString); }
   catch { throw new Error('Not a valid JSON file'); }
   return {
-    valid: !!data && (data.__freegstbill_backup || data.bills || data.profile),
+    valid: !!data && (data.__gstbiller_backup || data.bills || data.profile),
     exportedAt: data.exportedAt || null,
     version: data.version || null,
     counts: {

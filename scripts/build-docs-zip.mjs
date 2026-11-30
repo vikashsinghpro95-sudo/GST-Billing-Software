@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const OUT = join(ROOT, 'docs-site', 'out');
-const FOLDER = 'free-gst-software-documentation';
+const FOLDER = 'gstbiller-app-documentation';
 const zip = join(ROOT, 'release-build', `docs-v${version}.zip`);
 
 execFileSync(process.execPath, [join(ROOT, 'docs-site', 'build.mjs')], { stdio: 'inherit' });

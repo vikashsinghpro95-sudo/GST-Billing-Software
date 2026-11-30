@@ -433,7 +433,7 @@ export default function Dashboard({ onNew, onEdit, onPrint, onDuplicate, onConve
   };
   const [productCount, setProductCount] = useState(null);   // null = not loaded yet
   const [guideDismissed, setGuideDismissed] = useState(() => {
-    try { return localStorage.getItem('freegstbill_startedDismissed') === '1'; } catch { return false; }
+    try { return localStorage.getItem('gstbiller_startedDismissed') === '1'; } catch { return false; }
   });
   const [lowStockProducts, setLowStockProducts] = useState([]);
   const [lowStockLevel, setLowStockLevel] = useState(5);
@@ -1196,14 +1196,14 @@ export default function Dashboard({ onNew, onEdit, onPrint, onDuplicate, onConve
     // existing Import Backup modal (which only restores ticked sections).
     const blob = new Blob([JSON.stringify({
       exportedAt: new Date().toISOString(),
-      __freegstbill_backup: true,
+      __gstbiller_backup: true,
       __selection: true,
       bills: sel,
     }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `freegstbill-bills-${sel.length}-${new Date().toISOString().split('T')[0]}.json`;
+    a.download = `gstbiller-bills-${sel.length}-${new Date().toISOString().split('T')[0]}.json`;
     a.click();
     URL.revokeObjectURL(url);
     toast(`Exported ${sel.length} invoice${sel.length !== 1 ? 's' : ''} as JSON`, 'success');
@@ -1374,7 +1374,7 @@ export default function Dashboard({ onNew, onEdit, onPrint, onDuplicate, onConve
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10000);
       } else {
-        doc.save(`freegstbill-invoices-${ok}-${localToday()}.pdf`);
+        doc.save(`gstbiller-invoices-${ok}-${localToday()}.pdf`);
       }
       toast(`Exported ${ok} of ${sel.length} invoices`, 'success');
     } catch (e) {
@@ -1596,7 +1596,7 @@ export default function Dashboard({ onNew, onEdit, onPrint, onDuplicate, onConve
               {startedSteps.filter(s => s.done).length} of {startedSteps.length} done
             </span>
             <button type="button" className="btn-link" title="Hide this"
-              onClick={() => { try { localStorage.setItem('freegstbill_startedDismissed', '1'); } catch { /* private mode */ } setGuideDismissed(true); }}
+              onClick={() => { try { localStorage.setItem('gstbiller_startedDismissed', '1'); } catch { /* private mode */ } setGuideDismissed(true); }}
               style={{ background: 'none', border: 0, color: 'var(--text-muted)', cursor: 'pointer', padding: '0 0.25rem', lineHeight: 1 }}>
               <X size={16} />
             </button>

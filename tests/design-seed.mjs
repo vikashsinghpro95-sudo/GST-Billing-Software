@@ -151,14 +151,14 @@ export async function seedBooks(app) {
   const set = {
     gst_printSettings: JSON.stringify({ onboardingComplete: true, onboardingSkipped: false }),
     gst_regionMode: 'india',
-    freegstbill_onboarded: 'true',
-    freegstbill_welcomeCard: 'closed',
-    freegstbill_startedDismissed: '1',
-    freegstbill_starBanner: JSON.stringify({ done: true }),
-    freegstbill_supportNudge: JSON.stringify({ done: true }),
-    freegstbill_notifyAsked: '1',
+    gstbiller_onboarded: 'true',
+    gstbiller_welcomeCard: 'closed',
+    gstbiller_startedDismissed: '1',
+    gstbiller_starBanner: JSON.stringify({ done: true }),
+    gstbiller_supportNudge: JSON.stringify({ done: true }),
+    gstbiller_notifyAsked: '1',
     // No "What's new" slides: this version counts as seen.
-    freegstbill_lastSeenVersion: (await json('/api/version')).current,
+    gstbiller_lastSeenVersion: (await json('/api/version')).current,
   };
   // Removing a key the same call sets would drop it again (the server removes after it sets).
   await post('/api/local-prefs', { set, remove: Object.keys(prefs).filter((k) => !(k in set)) });

@@ -1,4 +1,4 @@
-/* Free GST Billing docs - search, menu, theme, copy buttons, contents highlight.
+/* GSTBILLER-APP docs - search, menu, theme, copy buttons, contents highlight.
    No libraries; works from any folder. */
 (function () {
   'use strict';
@@ -130,7 +130,7 @@
      Text only (textContent), and every value checked: it comes from the web. */
   var sup = $('#supporters');
   if (sup && window.fetch) {
-    fetch('https://raw.githubusercontent.com/IamRamgarhia/Free-GST-Billing-Software/main/supporters.json', { cache: 'no-store' })
+    fetch('https://raw.githubusercontent.com/IamRamgarhia/GSTBILLER-APP/main/supporters.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         var n = function (v, max) { v = Number(v); return isFinite(v) && v >= 0 && v <= max ? v : null; };
@@ -142,7 +142,7 @@
         var people = n(d.supporters, 1e7);
         $('.supporters-total', sup).textContent = total > 0
           ? inr(total) + ' received so far' + (people ? ' from ' + Math.floor(people) + ' supporter' + (people === 1 ? '' : 's') : '') + '.'
-          : 'Be the first to support Free GST Billing.';
+          : 'Be the first to support GSTBILLER-APP.';
         var updated = /^\d{4}-\d{2}-\d{2}$/.test(String(d.updated || '')) ? new Date(d.updated + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
         $('.supporters-meta', sup).textContent = 'Every rupee goes into fixes and new features.' + (updated ? ' Updated ' + updated + '.' : '');
         var goal = d.goal && n(d.goal.amount, 1e10);

@@ -1170,7 +1170,7 @@ const LINK_BTN = { background: 'none', border: 0, color: 'var(--primary)', textD
 const newInvoiceDesignOf = (o) => ({ pdfStyle: o?.pdfStyle === undefined ? 'classic' : (o.pdfStyle || ''), accentColor: o?.accentColor || '' });
 function useNewInvoiceDesign() {
   const [saved, setSaved] = useState(() => {
-    try { return newInvoiceDesignOf(JSON.parse(localStorage.getItem('freegstbill_invoiceOptions') || '{}')); } catch { return newInvoiceDesignOf({}); }
+    try { return newInvoiceDesignOf(JSON.parse(localStorage.getItem('gstbiller_invoiceOptions') || '{}')); } catch { return newInvoiceDesignOf({}); }
   });
   useEffect(() => { getInvoiceDisplayOptions().then((o) => { if (o) setSaved(newInvoiceDesignOf(o)); }).catch(() => {}); }, []);
   return [saved, setSaved];

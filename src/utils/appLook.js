@@ -13,7 +13,7 @@
 // readable: 4.5:1 in light mode; in dark mode between 3.6:1 against white and
 // 4.3:1 against the dark page, which is where the default blue sits.
 
-export const APP_COLOUR_KEY = 'freegstbill_appColour';
+export const APP_COLOUR_KEY = 'gstbiller_appColour';
 export const DEFAULT_COLOUR = '#2563eb';
 export const APP_COLOURS = [
   { name: 'Blue', hex: DEFAULT_COLOUR },
@@ -121,7 +121,7 @@ export function setAppColour(hex) {
 // tables, forms, icons and modals grow together and nothing reflows. The
 // invoice sheet is zoomed back (index.css), so the preview, the PDF and the
 // print keep their own size and Print & PDF's font scale stays the only one.
-export const TEXT_SIZE_KEY = 'freegstbill_textSize';
+export const TEXT_SIZE_KEY = 'gstbiller_textSize';
 export const TEXT_SIZES = [
   { id: 'sm', name: 'Smaller', zoom: 0.9 },
   { id: 'md', name: 'Normal', zoom: 1 },
@@ -132,7 +132,7 @@ export const textZoom = (id) => (TEXT_SIZES.find((t) => t.id === id) || TEXT_SIZ
 
 // Compact lists: less padding in the app's lists and cards (index.css,
 // html[data-compact]); invoices keep Print & PDF's own row density.
-export const COMPACT_KEY = 'freegstbill_compactLists';
+export const COMPACT_KEY = 'gstbiller_compactLists';
 
 const read = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* storage blocked */ } };
@@ -169,13 +169,13 @@ export function setCompact(on) {
 // top): four switches, each an attribute on <html> that index.css reads.
 // Invoices, PDFs and prints keep their own look.
 export const A11Y = [
-  { id: 'contrast', key: 'freegstbill_highContrast', attr: 'data-contrast', name: 'High contrast',
+  { id: 'contrast', key: 'gstbiller_highContrast', attr: 'data-contrast', name: 'High contrast',
     hint: 'Darker text and stronger borders, easier to read on a dim or bright screen.' },
-  { id: 'bigger', key: 'freegstbill_biggerTargets', attr: 'data-bigger', name: 'Bigger buttons and spacing',
+  { id: 'bigger', key: 'gstbiller_biggerTargets', attr: 'data-bigger', name: 'Bigger buttons and spacing',
     hint: 'Larger buttons, boxes and list rows, easier to click or tap.' },
-  { id: 'motion', key: 'freegstbill_reduceMotion', attr: 'data-reduce-motion', name: 'Reduce motion',
+  { id: 'motion', key: 'gstbiller_reduceMotion', attr: 'data-reduce-motion', name: 'Reduce motion',
     hint: 'No sliding, fading or scrolling text.' },
-  { id: 'focus', key: 'freegstbill_showFocus', attr: 'data-show-focus', name: 'Always show keyboard focus',
+  { id: 'focus', key: 'gstbiller_showFocus', attr: 'data-show-focus', name: 'Always show keyboard focus',
     hint: 'A thick outline on whatever the Tab key is on, and underlined links.' },
 ];
 export const A11Y_EVENT = 'fgsb:a11y';
@@ -199,10 +199,10 @@ export function setA11y(id, on) {
 }
 
 // v1.10.88 - Dark mode: App.jsx holds it (the gear menu's row) and keeps it in
-// freegstbill_theme. Settings -> Appearance asks App through THEME_EVENT
+// gstbiller_theme. Settings -> Appearance asks App through THEME_EVENT
 // (detail: true / false), and App sends the same event whenever it changes,
 // so the switch in Settings and the gear menu always agree.
-export const THEME_KEY = 'freegstbill_theme';
+export const THEME_KEY = 'gstbiller_theme';
 export const THEME_EVENT = 'fgsb:theme';
 export const getDark = () => read(THEME_KEY) === 'dark';
 export function setDark(on) {

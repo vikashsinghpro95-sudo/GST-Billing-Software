@@ -418,7 +418,6 @@ body {
   .app-layout.sidebar-autohide > .sidebar .sidebar-autohide-toggle { margin: 0 auto; }
   /* The strip keeps the button (to open it again), not the logo or the name. */
   .app-layout.sidebar-autohide > .sidebar .sidebar-brand > :not(.sidebar-autohide-toggle),
-  .app-layout.sidebar-autohide > .sidebar .sidebar-free-row,
   .app-layout.sidebar-autohide > .sidebar .profile-switcher { display: none; }
   .app-layout.sidebar-autohide > .sidebar .nav-btn {
     justify-content: center; gap: 0; padding-left: 0; padding-right: 0; font-size: 0;
@@ -478,31 +477,6 @@ body {
   gap: 0.4rem;
   margin: -1.25rem 0 1rem;
 }
-.topbar-free {
-  margin-right: 0.35rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #15803d;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  cursor: default;
-  white-space: nowrap;
-}
-[data-theme="dark"] .topbar-free { color: #4ade80; background: rgba(34, 197, 94, 0.14); }
-/* On a PC the promise is in the top bar; a phone has no top bar, so the menu keeps it. */
-/* v1.10.86 - "Free forever" under the app name in the menu (was the top bar). */
-.sidebar-free-row { display: flex; justify-content: center; margin: -1.4rem 0 1rem; }
-.sidebar-free-row .topbar-free { display: inline-block; margin-right: 0; font-size: 0.68rem; padding: 0.22rem 0.65rem; }
-/* v1.10.87 (maintainer) - on a PC it sits in the top bar before Search (and
-   leaves the menu); a narrow window drops it so the bar stays one line. */
-.topbar-free-bar { flex-shrink: 0; font-size: 0.68rem; padding: 0.22rem 0.65rem; }
-.fit-search-icon .topbar-free-bar { display: none; }
-@media (min-width: 769px) { .sidebar-free-row { display: none; } }
-@media (max-width: 1180px) { .topbar-free-bar { display: none; } }
 .topbar-btn {
   position: relative;
   width: 36px;
@@ -750,8 +724,6 @@ html:not([data-theme="dark"]) .mobile-topbar .topbar-search { background: rgba(1
   font-weight: 500;
   line-height: 1.35;
 }
-/* v1.10.83 - "Free forever" under the app name. */
-.sidebar-free { color: #22c55e; font-weight: 700; }
 /* v1.10.83 - the business's own logo / name in the menu: a long name gets two
    lines, then "..." (the full name is its tooltip); a logo fits a white tile. */
 .sidebar-brand-text { min-width: 0; flex: 1; }
@@ -759,7 +731,6 @@ html:not([data-theme="dark"]) .mobile-topbar .topbar-search { background: rgba(1
 .sidebar-logo.sidebar-logo-own { background: #fff; padding: 3px; overflow: hidden; }
 .sidebar-logo.sidebar-logo-own img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .sidebar-logo-letter { color: #fff; font-weight: 800; font-size: 1.15rem; }
-html:not([data-theme="dark"]) .sidebar-free { color: #16a34a; }
 
 .sidebar-nav {
   display: flex;

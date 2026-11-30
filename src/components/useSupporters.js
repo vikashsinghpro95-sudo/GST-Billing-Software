@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { SUPPORTERS_URL, parseSupporters } from '../utils/supporters';
 import { useOfflineMode } from '../utils/offlineMode';
 
-const TRACKER_CACHE = 'freegstbill_supportersCache';
+const TRACKER_CACHE = 'gstbiller_supportersCache';
 const readCache = () => { try { return parseSupporters(JSON.parse(localStorage.getItem(TRACKER_CACHE) || 'null')); } catch { return null; } };
 
 // enabled = false: the card is hidden today, so do not contact GitHub at all

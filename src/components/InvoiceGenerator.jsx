@@ -935,7 +935,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
   // browser copy of the defaults is read here; the server copy, a moment
   // later, in the display-options load below.
   const [blankNew] = useState(() => !editingBill && !draft);
-  const [localStart] = useState(() => { try { return JSON.parse(localStorage.getItem('freegstbill_invoiceOptions') || '{}')[START_KEY] || {}; } catch { return {}; } });
+  const [localStart] = useState(() => { try { return JSON.parse(localStorage.getItem('gstbiller_invoiceOptions') || '{}')[START_KEY] || {}; } catch { return {}; } });
   const [lastTypeAtOpen] = useState(lastInvoiceType);
   const typePicked = useRef(false); // the user picked a type on this invoice
   const salesOrdersOn = isModuleEnabled('salesOrders', getEnabledModules());
@@ -1105,7 +1105,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
   const [productSearch, setProductSearch] = useState({ itemId: null, query: '' });
   const [invoiceOptions, setInvoiceOptions] = useState(() => {
     try {
-      const saved = localStorage.getItem('freegstbill_invoiceOptions');
+      const saved = localStorage.getItem('gstbiller_invoiceOptions');
       const persisted = saved ? JSON.parse(saved) : {};
       // v1.10.20 — paymentAccountSnapshot is per-bill data (frozen bank
       // details at time of save). It must NEVER be inherited via the
@@ -1324,7 +1324,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
     // v1.10.19 backfill entirely.
     const { paymentAccountSnapshot: _snap, ...persistable } = invoiceOptions;
     stripLutOptions(persistable);
-    localStorage.setItem('freegstbill_invoiceOptions', JSON.stringify(persistable));
+    localStorage.setItem('gstbiller_invoiceOptions', JSON.stringify(persistable));
     if (hasInitialized.current) {
       clearTimeout(optionsPersistTimer.current);
       pendingPersist.current = persistable;
@@ -1381,7 +1381,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
             const nextOpts = { ...merged, paymentAccountSnapshot: prev.paymentAccountSnapshot, ...lutOptionsOf(prev) };
             const { paymentAccountSnapshot: _skip, ...toPersist } = nextOpts;
             stripLutOptions(toPersist);
-            localStorage.setItem('freegstbill_invoiceOptions', JSON.stringify(toPersist));
+            localStorage.setItem('gstbiller_invoiceOptions', JSON.stringify(toPersist));
             return nextOpts;
           }
           return prev;
@@ -1679,7 +1679,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
         // the entire v1.10.19 backfill in practice.
         let mergedOpts = null;
         try {
-          const saved = localStorage.getItem('freegstbill_invoiceOptions');
+          const saved = localStorage.getItem('gstbiller_invoiceOptions');
           const persisted = saved ? JSON.parse(saved) : {};
           delete persisted.paymentAccountSnapshot; stripLutOptions(persisted);
           // showRoundOff: a saved bill that never stored it was not rounded
@@ -5704,7 +5704,7 @@ export default function InvoiceGenerator({ onBack, profile: profileProp, editing
                     </p>
                     {!savedArn && (
                       <p style={{ margin: '0.35rem 0 0', fontSize: '0.78rem', lineHeight: 1.5 }}>
-                        <strong>Have a LUT?</strong> Exports and SEZ supplies under a LUT are billed without IGST, so you don't pay tax and wait for a refund. File it free on the GST portal each financial year (Form GST RFD-11), then add its ARN in Settings → Business.
+                        <strong>Have a LUT?</strong> Exports and SEZ supplies under a LUT are billed without IGST, so you don't pay tax and wait for a refund. File it on the GST portal each financial year (Form GST RFD-11), then add its ARN in Settings → Business.
                         <HelpButton title="LUT for exports" doc="gst-basics#lut" size={14} />
                       </p>
                     )}

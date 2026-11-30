@@ -137,9 +137,9 @@ async function makeOldBooks(oldApi, O) {
   // A fresh install's first-run screens done, as on any copy in use.
   await oldApi.post('/api/local-prefs', { set: {
     gst_printSettings: json({ onboardingComplete: true, onboardingSkipped: false }), gst_regionMode: 'india',
-    freegstbill_onboarded: 'true', freegstbill_welcomeCard: 'closed', freegstbill_startedDismissed: '1',
-    freegstbill_starBanner: json({ done: true }), freegstbill_supportNudge: json({ done: true }), freegstbill_notifyAsked: '1',
-    freegstbill_lastSeenVersion: '1.10.85',
+    gstbiller_onboarded: 'true', gstbiller_welcomeCard: 'closed', gstbiller_startedDismissed: '1',
+    gstbiller_starBanner: json({ done: true }), gstbiller_supportNudge: json({ done: true }), gstbiller_notifyAsked: '1',
+    gstbiller_lastSeenVersion: '1.10.85',
   }, remove: [] });
 
   const fy = '2026-27';

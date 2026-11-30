@@ -163,7 +163,7 @@ function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(false);
   const [notifyAsked, setNotifyAsked] = useState(false);
   const updateBannerVisible = updateInfo?.updateAvailable
-    && localStorage.getItem('freegstbill_dismissedUpdate') !== updateInfo.latest;
+    && localStorage.getItem('gstbiller_dismissedUpdate') !== updateInfo.latest;
 
   useEffect(() => {
     let cancelled = false;
@@ -176,13 +176,13 @@ function App() {
         const data = await res.json();
         if (!cancelled) setUpdateInfo(data);
         // v1.10.84 - and a Windows notification, once per version (if allowed).
-        if (!cancelled && data?.updateAvailable && localStorage.getItem('freegstbill_dismissedUpdate') !== data.latest) notifyUpdate(data.latest);
+        if (!cancelled && data?.updateAvailable && localStorage.getItem('gstbiller_dismissedUpdate') !== data.latest) notifyUpdate(data.latest);
         // v1.10.87 (maintainer) - the Update window (new features, Update Now,
         // Remind me later, Skip this version) opens by itself once per opening
         // of the app; Skip this version stops it for that version. Never over
         // New Invoice, so it cannot interrupt typing (the menu button stays).
         if (!cancelled && shouldAskToUpdate(data, {
-          skipped: localStorage.getItem('freegstbill_dismissedUpdate'),
+          skipped: localStorage.getItem('gstbiller_dismissedUpdate'),
           askedThisSession: sessionStorage.getItem('fgsb_updateAsked'),
           view: currentViewRef.current,
         })) {
@@ -348,7 +348,7 @@ function App() {
 
   const dismissUpdate = () => {
     if (updateInfo?.latest) {
-      localStorage.setItem('freegstbill_dismissedUpdate', updateInfo.latest);
+      localStorage.setItem('gstbiller_dismissedUpdate', updateInfo.latest);
       // v1.10.6 — audit L10: was `setUpdateInfo(prev => prev ? { ...prev }
       // : prev)` "to trigger re-render". No-op — `setShowUpdateModal(false)`
       // below already re-renders, and `updateBannerVisible` reads
@@ -385,7 +385,7 @@ function App() {
             profileLoaded.current = true;
             const p = await res.json();
             setProfile(p);
-            if (!p.businessName && !localStorage.getItem('freegstbill_onboarded')) {
+            if (!p.businessName && !localStorage.getItem('gstbiller_onboarded')) {
               setShowWelcome(true);
             }
           }
@@ -415,7 +415,7 @@ function App() {
   // v1.10.83 - the "Install as Desktop App" banner is gone. The browser icon
   // it made opens only a browser window: it cannot start the app's server, so
   // after a restart it showed "Needs a Quick Start". The installers' own
-  // Free GST Billing icon starts the server and opens the app.
+  // GSTBILLER-APP icon starts the server and opens the app.
 
   useEffect(() => {
     sessionStorage.setItem('gst_currentView', currentView);
@@ -544,11 +544,11 @@ function App() {
   // v1.10.77 (#84) - sidebar auto-hide (desktop): a slim strip of icons that
   // opens over the page when pointed at, for more room on small screens.
   const [sidebarAutoHide, setSidebarAutoHide] = useState(() => {
-    try { return localStorage.getItem('freegstbill_sidebarAutoHide') === '1'; } catch { return false; }
+    try { return localStorage.getItem('gstbiller_sidebarAutoHide') === '1'; } catch { return false; }
   });
   const toggleSidebarAutoHide = (on) => {
     setSidebarAutoHide(on);
-    try { localStorage.setItem('freegstbill_sidebarAutoHide', on ? '1' : '0'); } catch { /* private mode */ }
+    try { localStorage.setItem('gstbiller_sidebarAutoHide', on ? '1' : '0'); } catch { /* private mode */ }
   };
   const handleNewInvoice = () => {
     setEditorKey((k) => k + 1);
@@ -690,7 +690,7 @@ function App() {
   // The window's title bar shows the page and the business, like a desktop
   // program ("Invoices - Dice Codes"), not the long search-engine title.
   const pageLabel = (NAV_EXTRAS[currentView] || menu.find(m => m.id === currentView))?.label;
-  const windowName = String(brand?.businessName || '').trim() || 'Free GST Billing';
+  const windowName = String(brand?.businessName || '').trim() || 'GSTBILLER-APP';
   // v1.10.84 - and says so when an update is waiting (the taskbar shows it too).
   const updateNote = updateBannerVisible ? ` (update ${updateInfo.latest} available)` : '';
   useEffect(() => {
@@ -808,7 +808,7 @@ function App() {
         // Ctrl+B is bold in the terms editor).
         e.preventDefault();
         setSidebarAutoHide((v) => {
-          try { localStorage.setItem('freegstbill_sidebarAutoHide', v ? '0' : '1'); } catch { /* private mode */ }
+          try { localStorage.setItem('gstbiller_sidebarAutoHide', v ? '0' : '1'); } catch { /* private mode */ }
           return !v;
         });
       }
@@ -881,7 +881,7 @@ function App() {
         background: darkMode ? '#0f172a' : '#f0f2f5', color: darkMode ? '#e2e8f0' : '#0f172a',
       }}>
         <img src="/icons/icon-192.png" alt="" width={72} height={72} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
-        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 600 }}>Free GST Billing</h2>
+        <h2 style={{ margin: 0, fontSize: '1.5rem', fontWeight: 600 }}>GSTBILLER-APP</h2>
         <div className="server-down-waiting"><div className="server-down-spinner" /><span>Starting again…</span></div>
         <p style={{ position: 'absolute', bottom: 28, margin: 0, fontSize: '0.8rem', color: darkMode ? '#94a3b8' : '#64748b' }}>by DiceCodes</p>
       </div>
@@ -893,13 +893,13 @@ function App() {
       <div className="server-down-overlay">
         <div className="server-down-modal">
           <FileText size={48} color="#3b82f6" />
-          <h2>Free GST Billing Software Needs a Quick Start <HelpButton title="Needs a Quick Start" doc="shortcuts#app-not-running" size={16} /></h2>
+          <h2>GSTBILLER-APP Needs a Quick Start <HelpButton title="Needs a Quick Start" doc="shortcuts#app-not-running" size={16} /></h2>
           <p>
             Your data is <strong>100% safe</strong> on your computer — nothing is lost.
             The app just needs to be started once.
           </p>
           {/* v1.10.69 - there was an "Open GST Billing" button here, linking to
-              freegstbill://start. Only the old Install FreeGSTBill.bat ever
+              gstbillerapp://start. Only the old Install GSTBILLER-APP.bat ever
               registered that protocol, and it stopped shipping in v1.10.44, so
               on every current install the button did nothing at all. There is
               also nothing it could do: a web page cannot start a program, and
@@ -909,13 +909,13 @@ function App() {
           <div className="server-down-steps">
             <p className="server-down-hint">How to start it:</p>
             <ol>
-              <li>Double-click the <strong>Free GST Billing</strong> icon on your Desktop (the blue <strong>B</strong>)</li>
-              <li>Or search <strong>"Free GST Billing"</strong> in the Start Menu</li>
+              <li>Double-click the <strong>GSTBILLER-APP</strong> icon on your Desktop (the blue <strong>B</strong>)</li>
+              <li>Or search <strong>"GSTBILLER-APP"</strong> in the Start Menu</li>
             </ol>
             {/* v1.10.83 - an icon made by the browser ("Install as Desktop App",
                 removed in this version) opens this window but cannot start the
                 app. Say so, or people keep clicking it. */}
-            <p className="server-down-hint">Opened this from a Chrome or Edge app icon? That icon cannot start the app. Use the Free GST Billing icon instead; you can remove the other one (right-click it, then Uninstall).</p>
+            <p className="server-down-hint">Opened this from a Chrome or Edge app icon? That icon cannot start the app. Use the GSTBILLER-APP icon instead; you can remove the other one (right-click it, then Uninstall).</p>
           </div>
           <p className="server-down-safe">All your invoices, clients, and data are safely stored on your computer. They are never deleted or shared.</p>
           <div className="server-down-waiting">
@@ -974,7 +974,7 @@ function App() {
           </div>
           {/* "by DiceCodes" always stays, under their name too. */}
           <div className="sidebar-brand-text">
-            <h2 className={`sidebar-title${ownBrand ? ' sidebar-title-own' : ''}`} title={ownBrand ? `${brand.businessName} - Free GST Billing` : undefined}>{ownBrand ? brand.businessName : 'GST Billing'}</h2>
+            <h2 className={`sidebar-title${ownBrand ? ' sidebar-title-own' : ''}`} title={ownBrand ? `${brand.businessName} - GSTBILLER-APP` : undefined}>{ownBrand ? brand.businessName : 'GSTBILLER-APP'}</h2>
             <p className="sidebar-subtitle">by DiceCodes</p>
           </div>
           {/* v1.10.87 (maintainer) - collapse the menu to icons, or open it
@@ -985,12 +985,6 @@ function App() {
             onClick={(e) => { e.stopPropagation(); toggleSidebarAutoHide(!sidebarAutoHide); }}>
             {sidebarAutoHide ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
           </button>
-        </div>
-        {/* v1.10.86 (maintainer) - the promise sits under the app name in the
-            menu. v1.10.87 (maintainer) - on a PC it is in the top bar again,
-            before Search; the menu keeps it on a phone (index.css). */}
-        <div className="sidebar-free-row">
-          <span className="topbar-free" title="Free forever: no paid version, no locked features, no ads, no tracking. Works on this computer, even offline.">Free forever</span>
         </div>
 
         <div className="profile-switcher" ref={profileMenuRef} style={{ position: 'relative' }}>
@@ -1116,8 +1110,6 @@ function App() {
       <div className="main-content">
         <div className="app-topbar" ref={barRef}>
           <div className="page-bar-title" ref={setBarTitleEl} />
-          {/* v1.10.87 (maintainer) - the promise, just before Search. */}
-          <span className="topbar-free topbar-free-bar" title="Free forever: no paid version, no locked features, no ads, no tracking. Works on this computer, even offline.">Free forever</span>
           {searchBox}
           <LockButton />
           <div className="page-bar-actions" ref={setBarActionsEl} />
@@ -1379,13 +1371,13 @@ function App() {
                   <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
                     {releaseNoteTitles(updateInfo.releaseNotes).map((t) => <li key={t} style={{ marginBottom: '0.2rem' }}>{t}</li>)}
                   </ul>
-                  <a href={updateInfo.releaseUrl || 'https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest'} target="_blank" rel="noopener noreferrer"
+                  <a href={updateInfo.releaseUrl || 'https://github.com/IamRamgarhia/GSTBILLER-APP/releases/latest'} target="_blank" rel="noopener noreferrer"
                     style={{ display: 'inline-block', marginTop: '0.5rem', color: 'var(--primary)' }}>Read the full notes on GitHub</a>
                 </>
               ) : updateInfo.releaseNotes ? <div style={{ whiteSpace: 'pre-wrap' }}>{updateInfo.releaseNotes}</div> : (
                 <span style={{ color: 'var(--text-muted)' }}>
                   No release notes available — see the full changelog at{' '}
-                  <a href={updateInfo.releaseUrl || 'https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases'} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)' }}>GitHub Releases</a>.
+                  <a href={updateInfo.releaseUrl || 'https://github.com/IamRamgarhia/GSTBILLER-APP/releases'} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)' }}>GitHub Releases</a>.
                 </span>
               )}
             </div>

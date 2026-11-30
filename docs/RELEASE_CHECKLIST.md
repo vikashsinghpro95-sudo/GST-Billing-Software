@@ -30,34 +30,34 @@ delete the lines that do not apply — but never delete the section.
 **Current version:** <OLD>  →  **New version:** <NEW>
 
 ### If the in-app Update button works for you
-1. Open the Free GST Billing launcher.
+1. Open the GSTBILLER-APP launcher.
 2. Click **Update**.
 3. Wait for "Update complete", then click **Stop Server**, then **Open App**.
 
 That is all — your data is not touched.
 
 ### If the Update button does not work (or you are unsure)
-1. Download `Free-GST-Billing-v<NEW>.zip` from the Assets section below.
+1. Download `GSTBILLER-APP-v<NEW>.zip` from the Assets section below.
 2. Close the app completely (click **Stop Server** first if it is running).
-3. Extract the ZIP over your existing Free GST Billing folder, replacing
+3. Extract the ZIP over your existing GSTBILLER-APP folder, replacing
    files when Windows asks.
 4. Double-click the launcher again.
 
 ### Is my data safe?
 Yes. Invoices, clients, products and settings live in `_system/data/`,
 which an update never touches. The updater also takes an automatic backup
-to `Documents\FreeGSTBill Backups\` before it changes anything.
+to `Documents\GSTBILLER-APP Backups\` before it changes anything.
 
 ### Installed the Linux .deb, the AppImage or Docker?
 The Update button does not apply to those. Download the new file from the
 table below and install it like the first time (.deb: double-click it, or
-`sudo apt install ./free-gst-billing_<NEW>_amd64.deb`; AppImage: use the
+`sudo apt install ./gstbiller-app_<NEW>_amd64.deb`; AppImage: use the
 new file instead of the old one). Your books in
-`~/.local/share/free-gst-billing-data` are kept.
+`~/.local/share/gstbiller-app-data` are kept.
 
 ### Something went wrong?
 Open an issue with a screenshot of the error:
-https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues
+https://github.com/IamRamgarhia/GSTBILLER-APP/issues
 ```
 
 ### The download table (every release, under the How to update block)
@@ -67,13 +67,13 @@ https://github.com/IamRamgarhia/Free-GST-Billing-Software/issues
 
 | Your computer | Download this |
 |---|---|
-| Windows | `Free-GST-Billing-Windows-Setup.exe` |
-| Mac | `Free-GST-Billing.zip` (same as always) |
-| Linux: Ubuntu, Linux Mint, Debian | `free-gst-billing_<NEW>_amd64.deb` |
-| Linux: any other (64-bit) | `Free-GST-Billing-Linux-x86_64.AppImage` |
+| Windows | `GSTBILLER-APP-Windows-Setup.exe` |
+| Mac | `GSTBILLER-APP.zip` (same as always) |
+| Linux: Ubuntu, Linux Mint, Debian | `gstbiller-app_<NEW>_amd64.deb` |
+| Linux: any other (64-bit) | `GSTBILLER-APP-Linux-x86_64.AppImage` |
 | NAS / home server (Docker) | coming 14 Nov, with safe access from other PCs |
 
-How to install each: https://dicecodes.com/free-gst-software-documentation/install-linux.html
+How to install each: https://dicecodes.com/gstbiller-app-documentation/install-linux.html
 ```
 
 Never upload a second `.zip`: the in-app updater on Windows takes the
@@ -119,27 +119,27 @@ npm run test:linux         # installs and runs each one in clean containers
 
 # 4. Publish ONE ZIP, under the fixed name (from v1.10.76: two identical
 #    ZIPs on a release confused people). The README's Download button links
-#    to releases/latest/download/Free-GST-Billing.zip, which only resolves if
+#    to releases/latest/download/GSTBILLER-APP.zip, which only resolves if
 #    the latest release has a file of exactly that name. The in-app and
 #    launcher updaters take the first *.zip, so the name does not matter to
 #    them. See ERR-003: one tagged release per version.
-cp "release-build/Free-GST-Billing-v<NEW>.zip" "release-build/Free-GST-Billing.zip"
-gh release create v<NEW> "release-build/Free-GST-Billing.zip" \
-  "release-build/free-gst-billing_<NEW>_amd64.deb" \
-  "release-build/Free-GST-Billing-Linux-x86_64.AppImage" \
+cp "release-build/GSTBILLER-APP-v<NEW>.zip" "release-build/GSTBILLER-APP.zip"
+gh release create v<NEW> "release-build/GSTBILLER-APP.zip" \
+  "release-build/gstbiller-app_<NEW>_amd64.deb" \
+  "release-build/GSTBILLER-APP-Linux-x86_64.AppImage" \
   --target main --title "v<NEW> — <short user-facing summary>" \
   --notes-file <notes>
 curl -sIL -o /dev/null -w "%{http_code}\n" \
-  https://github.com/IamRamgarhia/Free-GST-Billing-Software/releases/latest/download/Free-GST-Billing.zip
+  https://github.com/IamRamgarhia/GSTBILLER-APP/releases/latest/download/GSTBILLER-APP.zip
 
 # 4b. The Windows Setup (docs/WINDOWS_SETUP.md), on the same release, under
 #     exactly this name: an installed copy's Update now downloads
-#     releases/latest/download/Free-GST-Billing-Windows-Setup.exe.
+#     releases/latest/download/GSTBILLER-APP-Windows-Setup.exe.
 npm run release:exe
-gh release upload v<NEW> "release-build/Free-GST-Billing-Windows-Setup.exe"
+gh release upload v<NEW> "release-build/GSTBILLER-APP-Windows-Setup.exe"
 
 # 5. Verify what the in-app updater will actually see
-gh api repos/IamRamgarhia/Free-GST-Billing-Software/releases/latest \
+gh api repos/IamRamgarhia/GSTBILLER-APP/releases/latest \
   --jq '{tag: .tag_name, asset: .assets[0].name}'
 ```
 
@@ -170,5 +170,5 @@ the wrong version number.
       `npm run test:update-unix` passes. It runs the Linux / NAS updater in
       real Alpine and Debian containers (needs Docker, ERR-014).
 - [ ] `releases/latest` verified to return the new tag **and** new asset
-- [ ] Exactly ONE asset, `Free-GST-Billing.zip`, and the README Download button returns 200
+- [ ] Exactly ONE asset, `GSTBILLER-APP.zip`, and the README Download button returns 200
 - [ ] Reply posted to whoever reported it

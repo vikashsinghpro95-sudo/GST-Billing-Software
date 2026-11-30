@@ -1676,7 +1676,7 @@ try {
   // ---- v1.10.69: the getting-started checklist -------------------------
   // It has to read the real saved data, not "have you seen this screen",
   // and it has to retire itself once there is nothing left to do.
-  await page.evaluate(() => { try { localStorage.removeItem('freegstbill_startedDismissed'); } catch { /* private mode */ } });
+  await page.evaluate(() => { try { localStorage.removeItem('gstbiller_startedDismissed'); } catch { /* private mode */ } });
   const setBank = async (withBank) => {
     await page.evaluate(async ({ withBank, prof }) => {
       const body = { ...prof };
@@ -2496,7 +2496,7 @@ try {
     await sleep(2500);
     await dismissFirstRun(page);
     const noteText = await page.getByText(/^Payment note:/).first().innerText().catch(() => '');
-    const expected = ('Free GST Billing support - ' + String(prof80.businessName || '').replace(/[^A-Za-z0-9 .-]+/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 50).trim();
+    const expected = ('GSTBILLER-APP support - ' + String(prof80.businessName || '').replace(/[^A-Za-z0-9 .-]+/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 50).trim();
     check('v80 the UPI payment note names the business', !!prof80.businessName && noteText.includes(expected), noteText);
   }
 
@@ -3035,11 +3035,11 @@ try {
     const get86 = (url) => page.evaluate(async (url) => (await fetch(url)).json(), url);
     const prof86 = await get86('/api/profile');
     const owner86 = { ownerGstin: prof86.gstin || '', ownerName: prof86.businessName || '' };
-    const keepOpts86 = await page.evaluate(() => localStorage.getItem('freegstbill_invoiceOptions'));
+    const keepOpts86 = await page.evaluate(() => localStorage.getItem('gstbiller_invoiceOptions'));
     await api('/api/products', { id: 'smoketest-mrp86', name: 'Smoke MRP Pen', hsn: '9608', sellingPrice: 10, rate: 10, mrp: 15, taxPercent: 18, unit: 'Nos' });
     await page.evaluate(() => {
-      const o = JSON.parse(localStorage.getItem('freegstbill_invoiceOptions') || '{}');
-      localStorage.setItem('freegstbill_invoiceOptions', JSON.stringify({ ...o, showMRP: true }));
+      const o = JSON.parse(localStorage.getItem('gstbiller_invoiceOptions') || '{}');
+      localStorage.setItem('gstbiller_invoiceOptions', JSON.stringify({ ...o, showMRP: true }));
       sessionStorage.removeItem('gst_invoiceDraft'); sessionStorage.removeItem('gst_editingBill');
     });
     await page.reload({ waitUntil: 'networkidle' });
@@ -3052,7 +3052,7 @@ try {
     check('v86 #189 picking a product brings its MRP onto the line, and the MRP column prints it',
       mrp86 === '15' && /\bMRP\b/.test(prev86) && /15\.00/.test(prev86), `mrp=${mrp86} ${prev86.slice(0, 200)}`);
     await page.evaluate((o) => {
-      if (o === null) localStorage.removeItem('freegstbill_invoiceOptions'); else localStorage.setItem('freegstbill_invoiceOptions', o);
+      if (o === null) localStorage.removeItem('gstbiller_invoiceOptions'); else localStorage.setItem('gstbiller_invoiceOptions', o);
       sessionStorage.removeItem('gst_invoiceDraft');
     }, keepOpts86);
     await page.reload({ waitUntil: 'networkidle' });
