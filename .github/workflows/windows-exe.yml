@@ -37,7 +37,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path ".installer-cache/webview2-sdk/pkg" | Out-Null
           New-Item -ItemType Directory -Force -Path ".installer-cache/webview2-bootstrapper" | Out-Null
 
-          $nupkg = ".installer-cache/webview2-sdk/Microsoft.Web.WebView2.1.0.4258.31.nupkg"
+          $nupkg = ".installer-cache/webview2-sdk/Microsoft.Web.WebView2.1.0.4258.31.nupkg.zip"
           Invoke-WebRequest -Uri "https://www.nuget.org/api/v2/package/Microsoft.Web.WebView2/1.0.4258.31" -OutFile $nupkg
           Expand-Archive -Path $nupkg -DestinationPath ".installer-cache/webview2-sdk/pkg" -Force
           Remove-Item $nupkg -Force
