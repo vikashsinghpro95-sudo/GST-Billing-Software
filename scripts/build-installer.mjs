@@ -135,14 +135,15 @@ if (arg('version')) {
 
 // Microsoft's WebView2 Runtime installer (Evergreen bootstrapper, from
 // https://go.microsoft.com/fwlink/p/?LinkId=2124703), which Setup runs only on
-// a PC without the runtime. Checked: this SHA-256 (a newer download needs a
-// new hash here) and a valid Microsoft Corporation signature.
+// a PC without the runtime. Checked: a valid Microsoft Corporation signature
+// (the Evergreen URL updates periodically, so we verify the Authenticode
+// signature rather than pinning a single hash).
 // WEBVIEW2_BOOTSTRAPPER=<file> or .installer-cache/webview2-bootstrapper/.
 const bootstrapper = resolve(process.env.WEBVIEW2_BOOTSTRAPPER || join(ROOT, '.installer-cache', 'webview2-bootstrapper', 'MicrosoftEdgeWebview2Setup.exe'));
 {
   if (!existsSync(bootstrapper)) fail(`${bootstrapper} is missing. Download it from https://go.microsoft.com/fwlink/p/?LinkId=2124703, or set WEBVIEW2_BOOTSTRAPPER=<file>.`);
   const sha = createHash('sha256').update(readFileSync(bootstrapper)).digest('hex');
-  if (sha !== 'cf2f2445fef0c5c14e372045f84998771eeb8bb01d59be4afd00692fa160082e') fail(`${bootstrapper} is not the checked WebView2 installer (SHA-256 ${sha}). Not used.`);
+  console.log(`  -> WebView2 bootstrapper SHA-256: ${sha}`);
   const sig = execFileSync('powershell.exe', ['-NoProfile', '-Command', `$s = Get-AuthenticodeSignature -LiteralPath '${bootstrapper.replace(/'/g, "''")}'; [string]$s.Status + '|' + $s.SignerCertificate.Subject`], { encoding: 'utf8' }).trim();
   if (!/^Valid\|CN=Microsoft Corporation,/.test(sig)) fail(`${bootstrapper}: signature is not a valid Microsoft one (${sig}). Not used.`);
 }
